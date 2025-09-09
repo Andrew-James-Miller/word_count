@@ -1,0 +1,29 @@
+<!-- word_count.html
+HTML markup document for counting words in a text input field.
+
+Author  Andrew James Miller
+Email   andrewmiller.professional+git@gmail.com
+Website https://www.andrewjamesmiller.org/
+Version 1.0.0 of 2025-09-08
+
+This markup document is licensed under the MIT License, which permits use, modification, and distribution, subject to the terms detailed in the LICENSE file.
+See https://opensource.org/licenses/MIT for the full text of the MIT License.
+
+(c) Copyright 2025 Andrew J. Miller. All rights reserved.
+-->
+<title>Live Word Counter</title>
+<h1>Live Word Counter</h1>
+<textarea id="textInput" rows="10" cols="50" placeholder="Start typing here..."></textarea>
+<p>Words: <span id="count">0</span></p>
+<script type="text/javascript">
+  const textInput = document.getElementById("textInput");
+  const count = document.getElementById("count");
+
+  textInput.addEventListener("input", () => {
+    // Get text and remove leading/trailing whitespace
+    const text = textInput.value.trim();
+    // Split by one or more whitespace characters
+    const countWords = text === "" ? 1 : text.split(/\s+/).length;
+    count.textContent = countWords;
+  });
+</script>
